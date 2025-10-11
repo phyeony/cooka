@@ -89,7 +89,7 @@ class SocketService {
       this.onRoomJoinedCallbacks.forEach(callback => callback(roomId, players));
 
       // Initialize WebRTC connections with existing players
-      players.forEach(playerId => {
+      players.forEach((playerId: string) => {
         this.initializePeerConnection(playerId);
         this.createOffer(playerId);
       });

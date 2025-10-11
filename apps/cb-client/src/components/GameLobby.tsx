@@ -15,6 +15,8 @@ export default function GameLobby(props: GameLobbyProps) {
   const [error, setError] = createSignal<string | null>(null);
   const [copySuccess, setCopySuccess] = createSignal<boolean>(false);
   const [gameStarted, setGameStarted] = createSignal<boolean>(false);
+
+  const [gameState, setGameState] = createSignal<any>({ score: 0});
   
   // Handle room code input change
   const handleCodeChange = (event: InputEvent) => {
@@ -87,6 +89,10 @@ export default function GameLobby(props: GameLobbyProps) {
     if (data.type === 'gameStart') {
       setGameStarted(true);
     }
+
+    if (data.type === 'gameStateUpdate') {
+      setGameState(data.state);
+    }
   };
 
   // Setup socket connection
@@ -102,13 +108,11 @@ export default function GameLobby(props: GameLobbyProps) {
     });
   });
 
-  // Monitor connection status and room joining
-  createEffect(() => {
-    if (socketService.roomId()) {
-      setIsCreatingRoom(false);
-      setIsJoining(false);
-    }
-  });
+  function updateGameState() {
+    const newState = { score: gameState().score + 1 };
+    setGameState(newState);
+    socketService.broadcastMessage({ type: 'gameStateUpdate', state: newState });
+  }
 
   return (
     <div class={styles.container}>
@@ -229,7 +233,8 @@ export default function GameLobby(props: GameLobbyProps) {
           <p>Your game UI would go here</p>
           
           <div class={styles.gameCanvas}>
-            <p>This is where your game canvas would be rendered</p>
+            <div>{ JSON.stringify(gameState()) }</div>
+            <button onclick={updateGameState}>update game state</button>
           </div>
           
           <div class={styles.players}>
