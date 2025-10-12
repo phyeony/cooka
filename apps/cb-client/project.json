@@ -18,6 +18,8 @@
       "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
+        "tsConfig": "apps/cb-client/tsconfig.app.json",
+        "configFile": "apps/cb-client/vite.config.ts",
         "outputPath": "dist/apps/cb-client"
       },
       "configurations": {
