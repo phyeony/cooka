@@ -6,7 +6,12 @@ export class AppController {
   constructor(private readonly appService: AppService) {}
 
   @Get()
-  getData() {
-    return this.appService.getData();
+  getHealth() {
+    return this.appService.getHealth();
+  }
+
+  @Get('/cards') 
+  getCards() {
+    return this.appService.getCards();
   }
 }

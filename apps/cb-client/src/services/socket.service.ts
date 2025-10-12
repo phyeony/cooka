@@ -1,7 +1,7 @@
 import { io, Socket } from 'socket.io-client';
 import { createSignal } from 'solid-js';
-
-const SOCKET_SERVER_URL = import.meta.env.SOCKET_SERVER_URL || 'http://localhost:3000';
+const SOCKET_SERVER_URL = 'https://cooka-778073021229.asia-northeast3.run.app'
+// const SOCKET_SERVER_URL = import.meta.env.SOCKET_SERVER_URL || 'http://localhost:3000';
 
 interface SocketServiceState {
   socket: Socket | null;

@@ -78,7 +78,6 @@
   letter-spacing: 4px;
   border: 2px solid #ddd;
   border-radius: 4px;
-  text-transform: uppercase;
 }
 
 .input:focus {
