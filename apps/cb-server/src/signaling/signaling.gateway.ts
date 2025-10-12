@@ -11,6 +11,9 @@ import { generateRandomString } from '../utils/index';
 @WebSocketGateway({
   cors: {
     origin: '*', // Allow connections from any client origin (for development)
+    
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    credentials: true,
   },
 })
 export class SignalingGateway implements OnGatewayConnection, OnGatewayDisconnect {

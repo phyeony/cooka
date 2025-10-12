@@ -1,8 +1,7 @@
 import { io, Socket } from 'socket.io-client';
 import { createSignal } from 'solid-js';
 
-// Replace with your actual server URL
-const SOCKET_SERVER_URL = 'http://localhost:3000';
+const SOCKET_SERVER_URL = import.meta.env.SOCKET_SERVER_URL || 'http://localhost:3000';
 
 interface SocketServiceState {
   socket: Socket | null;
@@ -61,7 +60,7 @@ class SocketService {
       return;
     }
 
-    console.log('Connecting to socket server...');
+    console.log('Connecting to socket server...', SOCKET_SERVER_URL);
 
     this.state.socket = io(SOCKET_SERVER_URL);
 
