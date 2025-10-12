@@ -1,23 +1,23 @@
-import logo from './logo.svg';
+import { lazy, Suspense } from 'solid-js';
 import styles from './App.module.css';
+import GameLobby from './components/GameLobby';
+
+// Lazy load the GamePage component for better performance
+// const GamePage = lazy(() => import('./pages/GamePage'));
 
 function App() {
   return (
     <div class={styles.App}>
       <header class={styles.header}>
-        <img src={logo} class={styles.logo} alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          class={styles.link}
-          href="https://github.com/solidjs/solid"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn Solid
-        </a>
+        <h1>Cooka</h1>
+        <p>P2P Gaming Platform</p>
       </header>
+      
+      <main class={styles.main}>
+        <Suspense fallback={<p>Loading game...</p>}>
+        <GameLobby></GameLobby>
+        </Suspense>
+      </main>
     </div>
   );
 }
